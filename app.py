@@ -259,7 +259,7 @@ def login_page():
 			session["volunteer_code"] = volunteer.volunteer_code
 			return redirect(url_for("pages", filename="volunteer_dashboard.html"))
 		else:
-			user = User.query.filter_by(username=username).first()
+			user = User.query.filter(func.lower(User.username) == username.lower()).first()
 
 			if user is None or not check_password_hash(user.password_hash, password):
 				return redirect(url_for("login_page", error="1"))
@@ -298,7 +298,7 @@ def register_user():
 		session["volunteer_code"] = volunteer.volunteer_code
 		return redirect(url_for("pages", filename="volunteer_dashboard.html"))
 	else:
-		user = User.query.filter_by(username=email).first()
+		user = User.query.filter(func.lower(User.username) == email.lower()).first()
 		if user is None:
 			user = User(
 				username=email,
@@ -831,4 +831,5 @@ def pages(filename: str):
 
 
 if __name__ == "__main__":
-	app.run(debug=True)
+	port = int(os.environ.get("PORT", 8000))
+	app.run(host="0.0.0.0", port=port)
