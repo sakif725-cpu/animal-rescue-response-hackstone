@@ -338,15 +338,19 @@
     </div>
 
     <div class="content">
-        <div class="status-row">
-            <span class="badge-red" id="caseBadge">Critical</span>
-            <span class="case-title" id="caseTitle">No active case</span>
-        </div>
+    <div class="status-row">
+        <span class="badge-red" id="caseBadge">Critical</span>
+        <span class="case-title" id="caseTitle">No active case</span>
+    </div>
 
-        <div class="description" id="caseDescription">
-            <span style="color:var(--accent-blue)">ⓘ</span> 
-            Waiting for real case data from server.
-        </div>
+    <div class="description" id="caseDescription">
+        <span style="color:var(--accent-blue)">ⓘ</span> 
+        Waiting for real case data from server.
+    </div>
+
+    <div style="margin-bottom: 12px; color: var(--text-gray); font-size: 13px;">
+        <span id="reportTime">Synchronizing time...</span>
+    </div>
 
         <div class="reporter-card">
             <div class="user-info">
@@ -618,6 +622,24 @@
         }
     }
 
+
+    async function updateReportTime() {
+        try {
+            const response = await fetch('/api/time/current');
+            if (!response.ok) {
+                document.getElementById('reportTime').textContent = 'Could not sync time.';
+                return;
+            }
+            const data = await response.json();
+            const dt = new Date(data.currentTime);
+            document.getElementById('reportTime').textContent = 'Server time: ' + dt.toLocaleString();
+        } catch (e) {
+            document.getElementById('reportTime').textContent = 'Could not sync time.';
+        }
+    }
+
+    setInterval(updateReportTime, 1000);
+    updateReportTime();
     loadLatestCase();
 
     callReporterBtn.addEventListener('click', function () {
