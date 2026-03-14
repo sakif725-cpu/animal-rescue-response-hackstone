@@ -1,6 +1,6 @@
 import os
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 
 from flask import Flask, jsonify, redirect, request, send_from_directory, session, url_for
 from sqlalchemy import func
@@ -29,7 +29,7 @@ db = SQLAlchemy(app)
 
 
 def current_time() -> datetime:
-	return datetime.now().astimezone()
+	return datetime.now(timezone.utc)
 
 
 class User(db.Model):
@@ -128,6 +128,10 @@ def serialize_report(report: Report) -> dict:
 			reporter_phone = (reporter_profile.phone if reporter_profile and reporter_profile.phone else "Phone unavailable")
 			reporter_avatar_data = reporter_profile.avatar_data if reporter_profile and reporter_profile.avatar_data else None
 
+	report_time = report.created_at or current_time()
+	if report_time.tzinfo is None:
+		report_time = report_time.replace(tzinfo=timezone.utc)
+
 	return {
 		"id": report.case_id,
 		"condition": report.condition,
@@ -139,7 +143,7 @@ def serialize_report(report: Report) -> dict:
 		"reporterName": reporter_name,
 		"reporterPhone": reporter_phone,
 		"reporterAvatarData": reporter_avatar_data,
-		"submittedAt": report.created_at.isoformat() if report.created_at else current_time().isoformat(),
+		"submittedAt": report_time.isoformat(),
 	}
 
 
