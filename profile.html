@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>User Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e56a0;
+            --rescue-red: #e63946;
+            --touch-green: #22a55b;
+            --text-dark: #1f2937;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-text-size-adjust: 100%;
+            overflow: auto;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 448px;
+            min-height: 100dvh;
+            height: 100dvh;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                background-color: #ffffff;
+                align-items: stretch;
+            }
+
+            .phone-container {
+                width: 100vw;
+                max-width: none;
+                box-shadow: none;
+                min-height: 100dvh;
+                height: 100dvh;
+            }
+        }
+
+        @media (orientation: landscape) and (max-height: 540px) {
+            body {
+                align-items: stretch;
+            }
+
+            .phone-container {
+                max-width: none;
+                width: 100vw;
+                min-height: 100dvh;
+                height: 100dvh;
+                border-radius: 0;
+                box-shadow: none;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            body {
+                padding: 24px;
+                background-color: #eef2f7;
+            }
+
+            .phone-container {
+                width: 100%;
+                max-width: 900px;
+                height: auto;
+                min-height: calc(100dvh - 48px);
+                border-radius: 16px;
+            }
+            
+            nav > ul {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+                padding: 20px 32px;
+            }
+            
+            nav > ul > li {
+                border: 1px solid #e2e8f0;
+                border-radius: 16px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            }
+            
+            .divide-y > :not([hidden]) ~ :not([hidden]) {
+                border-top-width: 0 !important;
+            }
+        }
+
+        .back-btn {
+            font-size: 24px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: bold;
+            min-width: 44px;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .profile-header {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .profile-item {
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .profile-item:hover {
+            background: #f8fafc;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #f85050, #e63946);
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .primary-btn:hover {
+            filter: brightness(0.98);
+        }
+
+        .volunteer-logo {
+            mix-blend-mode: multiply;
+        }
+
+        .avatar-button {
+            border: 0;
+            padding: 0;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 9999px;
+        }
+
+        .avatar-button:focus-visible {
+            outline: 2px solid #1e56a0;
+            outline-offset: 3px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .language-panel {
+            display: none;
+        }
+
+        .language-panel.is-open {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-container">
+        
+        <div class="pt-12 pb-6 px-6 text-center profile-header relative">
+            <a href="index.html" class="back-btn absolute left-4 top-10" id="backBtn" aria-label="Go back">←</a>
+            <h1 id="profileTitle" class="text-xl font-bold text-gray-800">Profile</h1>
+            
+            <div class="mt-6 flex items-center gap-4 text-left">
+                <div class="relative">
+                    <a href="profile_edit.html" id="avatarButton" class="avatar-button" aria-label="Edit profile photo">
+                        <img id="avatarImage" src="assets/profile.png" alt="Sanjay" class="w-20 h-20 rounded-full border-2 border-white shadow-sm object-cover">
+                    </a>
+                </div>
+                <div>
+                    <h2 id="profileName" class="text-2xl font-bold text-gray-900">Sanjay</h2>
+                    <p id="profilePhone" class="text-gray-500 font-medium">+91 83206 43210</p>
+                    <a href="profile_edit.html" id="editAvatarButton" class="mt-1 inline-block text-sm font-semibold text-blue-600 hover:text-blue-700 transition">Edit photo</a>
+                    <p id="avatarHint" class="text-xs text-gray-400 mt-1">JPG, PNG, WEBP • Max 5MB</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="flex-grow">
+            <ul class="divide-y divide-gray-100">
+                <li id="myReportsItem" class="profile-item px-6 py-5">
+                    <button id="myReportsToggle" type="button" class="w-full flex items-center gap-4 text-left" aria-expanded="false" aria-controls="myReportsPanel">
+                        <div class="w-10 text-center text-slate-500 text-xl"><i class="fas fa-shield-halved"></i></div>
+                        <span id="myReportsLabel" class="text-lg font-medium text-gray-700">My Reports</span>
+                        <i class="fas fa-chevron-down ml-auto text-slate-400 transition-transform duration-200" id="myReportsIcon"></i>
+                    </button>
+                    <div id="myReportsPanel" class="language-panel mt-4">
+                        <div id="myReportsList" class="max-h-64 overflow-y-auto pr-2 flex flex-col gap-3">
+                            <!-- Reports will be dynamically loaded here -->
+                        </div>
+                    </div>
+                </li>
+                <li class="profile-item flex items-center gap-4 px-6 py-5 cursor-pointer" onclick="window.location.href='maintenance.html'">
+                    <div class="w-10 text-center text-slate-500 text-xl"><i class="fas fa-map-location-dot"></i></div>
+                    <span id="nearbyNgosLabel" class="text-lg font-medium text-gray-700">Nearby NGOs</span>
+                </li>
+                <li class="profile-item flex items-center gap-4 px-6 py-5 cursor-pointer" onclick="window.location.href='/upgrade-volunteer'">
+                    <div class="w-10 text-center text-slate-500 text-xl flex items-center justify-center">
+                        <img src="assets/volunter.png" alt="Volunteer" class="volunteer-logo w-9 h-9 object-contain">
+                    </div>
+                    <span id="volunteerWithUsLabel" class="text-lg font-medium text-gray-700">Volunteer with Us</span>
+                </li>
+                <li id="appLanguageItem" class="profile-item px-6 py-5">
+                    <button id="appLanguageToggle" type="button" class="w-full flex items-center gap-4 text-left" aria-expanded="false" aria-controls="appLanguagePanel">
+                    <div class="w-10 text-center text-slate-500 text-xl"><i class="fas fa-language"></i></div>
+                    <span id="appLanguageLabel" class="text-lg font-medium text-gray-700">App Language</span>
+                    <span id="appLanguageCurrent" class="ml-auto text-sm font-semibold text-slate-500">English</span>
+                    </button>
+                    <div id="appLanguagePanel" class="language-panel mt-4 pl-14">
+                        <div class="flex items-center gap-3">
+                            <select id="appLanguageSelect" class="flex-1 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-blue-100" aria-label="Select app language">
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="bn">Bengali</option>
+                                <option value="ta">Tamil</option>
+                                <option value="te">Telugu</option>
+                                <option value="mr">Marathi</option>
+                                <option value="gu">Gujarati</option>
+                            </select>
+                            <button id="saveLanguageBtn" type="button" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition">Save</button>
+                        </div>
+                        <p id="appLanguageMessage" class="text-xs text-gray-400 mt-2"></p>
+                    </div>
+                </li>
+                <li id="helpFaqItem" class="profile-item px-6 py-5">
+                    <button id="helpFaqToggle" type="button" class="w-full flex items-center gap-4 text-left" aria-expanded="false" aria-controls="helpFaqPanel">
+                        <div class="w-10 text-center text-slate-500 text-xl"><i class="fas fa-robot text-blue-500"></i></div>
+                        <span id="helpFaqLabel" class="text-lg font-medium text-gray-700">Help & AI Bot</span>
+                        <i class="fas fa-chevron-down ml-auto text-slate-400 transition-transform duration-200" id="helpFaqIcon"></i>
+                    </button>
+                    <div id="helpFaqPanel" class="language-panel mt-4">
+                        <div class="flex flex-col h-72 border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+                            <div id="chatWindow" class="flex-1 overflow-y-auto p-3 space-y-3 text-sm">
+                                <div class="flex gap-2">
+                                    <div class="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0"><i class="fas fa-robot text-xs"></i></div>
+                                    <div class="bg-white p-2.5 rounded-xl rounded-tl-none shadow-sm text-gray-700 border border-slate-100 leading-relaxed">Hi! I'm the Smart Animal Rescue AI assistant. I know all about our project features. How can I help you today?</div>
+                                </div>
+                            </div>
+                            <div class="bg-white border-t border-slate-200 p-2 flex gap-2">
+                                <input type="text" id="chatInput" class="flex-1 bg-slate-100 border border-slate-200 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-100" placeholder="Ask a question...">
+                                <button id="chatSendBtn" class="bg-blue-600 text-white w-10 h-10 rounded-lg flex items-center justify-center hover:bg-blue-700 transition"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="px-6 space-y-3 mb-8 mt-4 max-w-sm mx-auto w-full">
+            <button id="logoutBtn" class="w-full border-2 border-gray-300 text-gray-500 py-3.5 rounded-2xl font-bold hover:bg-gray-50 transition">
+                <span id="logoutLabel">Log Out</span>
+            </button>
+        </div>
+
+        <div class="px-8 py-6 bg-gray-50/50">
+            <h3 id="impactStatsLabel" class="font-black text-gray-900 mb-4 uppercase tracking-wider text-sm">Impact Stats</h3>
+            <div class="grid grid-cols-2 gap-y-3 text-[15px]">
+                <div class="text-gray-700 font-medium"><span id="reportsFiledLabel">Reports Filed:</span> <span id="reportsFiledValue" class="font-bold">0</span></div>
+                <div class="text-gray-700 font-medium"><span id="resolvedLabel">Resolved:</span> <span id="resolvedValue" class="font-bold">0</span></div>
+                <div class="text-gray-700 font-medium"><span id="openCasesLabel">Open Cases:</span> <span id="openCasesValue" class="font-bold">0</span></div>
+                <div class="text-gray-700 font-medium"><span id="communityLabel">Community:</span> <span id="communityValue" class="font-bold">0</span></div>
+                <div class="col-span-2 text-gray-700 font-medium pt-1"><span id="communityBadgesLabel">Community Badges:</span> <span id="badgesValue" class="font-bold text-blue-600">0</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const avatarImage = document.getElementById('avatarImage');
+        const profileName = document.getElementById('profileName');
+        const profilePhone = document.getElementById('profilePhone');
+        const avatarHint = document.getElementById('avatarHint');
+        const defaultAvatarSrc = 'assets/profile.png';
+        const logoutBtn = document.getElementById('logoutBtn');
+        const appLanguageToggle = document.getElementById('appLanguageToggle');
+        const appLanguagePanel = document.getElementById('appLanguagePanel');
+        const appLanguageSelect = document.getElementById('appLanguageSelect');
+        const appLanguageCurrent = document.getElementById('appLanguageCurrent');
+        const appLanguageMessage = document.getElementById('appLanguageMessage');
+        const saveLanguageBtn = document.getElementById('saveLanguageBtn');
+        const profileTitle = document.getElementById('profileTitle');
+        const myReportsLabel = document.getElementById('myReportsLabel');
+        const nearbyNgosLabel = document.getElementById('nearbyNgosLabel');
+        const volunteerWithUsLabel = document.getElementById('volunteerWithUsLabel');
+        const appLanguageLabel = document.getElementById('appLanguageLabel');
+        const helpFaqLabel = document.getElementById('helpFaqLabel');
+        const logoutLabel = document.getElementById('logoutLabel');
+        const impactStatsLabel = document.getElementById('impactStatsLabel');
+        const reportsFiledLabel = document.getElementById('reportsFiledLabel');
+        const resolvedLabel = document.getElementById('resolvedLabel');
+        const openCasesLabel = document.getElementById('openCasesLabel');
+        const communityLabel = document.getElementById('communityLabel');
+        const communityBadgesLabel = document.getElementById('communityBadgesLabel');
+        const backBtn = document.getElementById('backBtn');
+        const avatarButton = document.getElementById('avatarButton');
+        const editAvatarButton = document.getElementById('editAvatarButton');
+        const myReportsToggle = document.getElementById('myReportsToggle');
+        const myReportsPanel = document.getElementById('myReportsPanel');
+        const myReportsIcon = document.getElementById('myReportsIcon');
+        const myReportsList = document.getElementById('myReportsList');
+        
+        const helpFaqToggle = document.getElementById('helpFaqToggle');
+        const helpFaqPanel = document.getElementById('helpFaqPanel');
+        const helpFaqIcon = document.getElementById('helpFaqIcon');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatInput = document.getElementById('chatInput');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+
+        let avatarHintState = 'default';
+        let languageMessageState = 'none';
+        let profileNamePlaceholderKey = null;
+        let profilePhonePlaceholderKey = null;
+        let myReportsLoaded = false;
+
+        const translations = {
+            en: {
+                pageTitle: 'User Profile',
+                profile: 'Profile',
+                myReports: 'My Reports',
+                nearbyNgos: 'Nearby NGOs',
+                volunteerWithUs: 'Volunteer with Us',
+                appLanguage: 'App Language',
+                helpFaq: 'Help & AI Bot',
+                emergencyCall: 'Emergency Call',
+                logout: 'Log Out',
+                impactStats: 'Impact Stats',
+                reportsFiled: 'Reports Filed:',
+                resolved: 'Resolved:',
+                openCases: 'Open Cases:',
+                community: 'Community:',
+                communityBadges: 'Community Badges:',
+                editPhoto: 'Edit photo',
+                save: 'Save',
+                saving: 'Saving...',
+                chooseLanguage: 'Choose your preferred language and tap Save.',
+                languageSaved: 'Language saved successfully.',
+                languageSaveError: 'Could not update language right now.',
+                avatarUpdated: 'Profile photo updated.',
+                avatarDefault: 'Tap Edit photo to update details and photo.',
+                avatarError: 'Unable to load profile from server.',
+                userFallback: 'User',
+                phoneNotAdded: 'Phone not added',
+                phoneNotAvailable: 'Phone not available',
+                backAria: 'Go back',
+                editPhotoAria: 'Edit profile photo',
+                languageSelectAria: 'Select app language', loading: 'Loading...', noReportsFound: 'No reports found.', open: 'Open', resolvedTag: 'Resolved'
+            },
+            hi: {
+                pageTitle: 'यूज़र प्रोफ़ाइल', profile: 'प्रोफ़ाइल', myReports: 'मेरी रिपोर्ट्स', nearbyNgos: 'नज़दीकी NGO', volunteerWithUs: 'हमारे साथ वॉलंटियर बनें', appLanguage: 'ऐप भाषा', helpFaq: 'सहायता और FAQ', emergencyCall: 'आपातकालीन कॉल', logout: 'लॉग आउट', impactStats: 'प्रभाव आँकड़े', reportsFiled: 'दर्ज रिपोर्ट:', resolved: 'सुलझे:', openCases: 'खुले मामले:', community: 'समुदाय:', communityBadges: 'समुदाय बैज:', editPhoto: 'फोटो बदलें', save: 'सेव', saving: 'सेव हो रहा है...', chooseLanguage: 'अपनी भाषा चुनें और सेव दबाएँ।', languageSaved: 'भाषा सफलतापूर्वक सेव हुई।', languageSaveError: 'अभी भाषा अपडेट नहीं हो सकी।', avatarUpdated: 'प्रोफ़ाइल फोटो अपडेट हो गई।', avatarDefault: 'डिटेल्स और फोटो अपडेट करने के लिए Edit photo दबाएँ।', avatarError: 'सर्वर से प्रोफ़ाइल लोड नहीं हो सकी।', userFallback: 'यूज़र', phoneNotAdded: 'फोन नहीं जोड़ा गया', phoneNotAvailable: 'फोन उपलब्ध नहीं', backAria: 'वापस जाएँ', editPhotoAria: 'प्रोफ़ाइल फोटो संपादित करें', languageSelectAria: 'ऐप भाषा चुनें', loading: 'लोड हो रहा है...', noReportsFound: 'कोई रिपोर्ट नहीं मिली।', open: 'खुला', resolvedTag: 'सुलझा'
+            },
+            bn: {
+                pageTitle: 'ইউজার প্রোফাইল', profile: 'প্রোফাইল', myReports: 'আমার রিপোর্ট', nearbyNgos: 'কাছের NGO', volunteerWithUs: 'আমাদের সঙ্গে ভলান্টিয়ার হোন', appLanguage: 'অ্যাপ ভাষা', helpFaq: 'সহায়তা ও FAQ', emergencyCall: 'জরুরি কল', logout: 'লগ আউট', impactStats: 'প্রভাব পরিসংখ্যান', reportsFiled: 'দাখিল রিপোর্ট:', resolved: 'সমাধান:', openCases: 'খোলা কেস:', community: 'কমিউনিটি:', communityBadges: 'কমিউনিটি ব্যাজ:', editPhoto: 'ছবি সম্পাদনা', save: 'সেভ', saving: 'সেভ হচ্ছে...', chooseLanguage: 'পছন্দের ভাষা বেছে সেভ করুন।', languageSaved: 'ভাষা সফলভাবে সেভ হয়েছে।', languageSaveError: 'এখন ভাষা আপডেট করা যায়নি।', avatarUpdated: 'প্রোফাইল ছবি আপডেট হয়েছে।', avatarDefault: 'ডিটেইলস ও ছবি আপডেট করতে Edit photo চাপুন।', avatarError: 'সার্ভার থেকে প্রোফাইল লোড করা যায়নি।', userFallback: 'ইউজার', phoneNotAdded: 'ফোন যোগ করা হয়নি', phoneNotAvailable: 'ফোন উপলব্ধ নয়', backAria: 'ফিরে যান', editPhotoAria: 'প্রোফাইল ছবি সম্পাদনা', languageSelectAria: 'অ্যাপ ভাষা নির্বাচন করুন', loading: 'লোড হচ্ছে...', noReportsFound: 'কোন রিপোর্ট পাওয়া যায়নি।', open: 'খোলা', resolvedTag: 'সমাধান'
+            },
+            ta: {
+                pageTitle: 'பயனர் சுயவிவரம்', profile: 'சுயவிவரம்', myReports: 'என் அறிக்கைகள்', nearbyNgos: 'அருகிலுள்ள NGOகள்', volunteerWithUs: 'எங்களுடன் தன்னார்வலராக இணைக', appLanguage: 'செயலி மொழி', helpFaq: 'உதவி & கேள்விகள்', emergencyCall: 'அவசர அழைப்பு', logout: 'வெளியேறு', impactStats: 'தாக்கம் புள்ளிவிவரம்', reportsFiled: 'சமர்ப்பித்த அறிக்கைகள்:', resolved: 'தீர்க்கப்பட்டது:', openCases: 'திறந்த வழக்குகள்:', community: 'சமூகம்:', communityBadges: 'சமூக பதக்கங்கள்:', editPhoto: 'புகைப்படம் திருத்து', save: 'சேமிக்க', saving: 'சேமிக்கப்படுகிறது...', chooseLanguage: 'மொழியைத் தேர்ந்தெடுத்து சேமிக்கவும்.', languageSaved: 'மொழி வெற்றிகரமாக சேமிக்கப்பட்டது.', languageSaveError: 'மொழியை இப்போது புதுப்பிக்க முடியவில்லை.', avatarUpdated: 'சுயவிவரப் படம் புதுப்பிக்கப்பட்டது.', avatarDefault: 'விவரங்கள் மற்றும் புகைப்படத்தை புதுப்பிக்க Edit photo ஐ அழுத்தவும்.', avatarError: 'சர்வரில் இருந்து சுயவிவரத்தை ஏற்ற முடியவில்லை.', userFallback: 'பயனர்', phoneNotAdded: 'தொலைபேசி சேர்க்கப்படவில்லை', phoneNotAvailable: 'தொலைபேசி கிடைக்கவில்லை', backAria: 'பின் செல்', editPhotoAria: 'சுயவிவரப் புகைப்படத்தை திருத்து', languageSelectAria: 'செயலி மொழியைத் தேர்வுசெய்க', loading: 'ஏற்றப்படுகிறது...', noReportsFound: 'எந்த அறிக்கையும் காணப்படவில்லை.', open: 'திறந்த', resolvedTag: 'தீர்க்கப்பட்டது'
+            },
+            te: {
+                pageTitle: 'యూజర్ ప్రొఫైల్', profile: 'ప్రొఫైల్', myReports: 'నా రిపోర్టులు', nearbyNgos: 'సమీప NGOలు', volunteerWithUs: 'మాతో వాలంటీర్ అవ్వండి', appLanguage: 'యాప్ భాష', helpFaq: 'సహాయం & FAQలు', emergencyCall: 'ఎమర్జెన్సీ కాల్', logout: 'లాగ్ అవుట్', impactStats: 'ప్రభావ గణాంకాలు', reportsFiled: 'దాఖలు చేసిన రిపోర్టులు:', resolved: 'పరిష్కరించబడినవి:', openCases: 'ఓపెన్ కేసులు:', community: 'సముదాయం:', communityBadges: 'సముదాయ బ్యాడ్జీలు:', editPhoto: 'ఫోటో సవరించు', save: 'సేవ్', saving: 'సేవ్ అవుతోంది...', chooseLanguage: 'మీకు నచ్చిన భాషను ఎంచుకుని సేవ్ నొక్కండి.', languageSaved: 'భాష విజయవంతంగా సేవ్ అయింది.', languageSaveError: 'ఇప్పుడు భాష అప్డేట్ చేయలేకపోయాం.', avatarUpdated: 'ప్రొఫైల్ ఫోటో అప్డేట్ అయింది.', avatarDefault: 'వివరాలు మరియు ఫోటో అప్డేట్ చేయడానికి Edit photo నొక్కండి.', avatarError: 'సర్వర్ నుంచి ప్రొఫైల్ లోడ్ కాలేదు.', userFallback: 'యూజర్', phoneNotAdded: 'ఫోన్ జోడించలేదు', phoneNotAvailable: 'ఫోన్ అందుబాటులో లేదు', backAria: 'వెనక్కి వెళ్లండి', editPhotoAria: 'ప్రొఫైల్ ఫోటోను సవరించు', languageSelectAria: 'యాప్ భాషను ఎంచుకోండి', loading: 'లోడ్ అవుతోంది...', noReportsFound: 'ఎటువంటి నివేదికలు కనుగొనబడలేదు.', open: 'ఓపెన్', resolvedTag: 'పరిష్కరించబడినవి'
+            },
+            mr: {
+                pageTitle: 'वापरकर्ता प्रोफाइल', profile: 'प्रोफाइल', myReports: 'माझे अहवाल', nearbyNgos: 'जवळची NGO', volunteerWithUs: 'आमच्यासोबत स्वयंसेवक बना', appLanguage: 'ॲप भाषा', helpFaq: 'मदत आणि FAQ', emergencyCall: 'आपत्कालीन कॉल', logout: 'लॉग आउट', impactStats: 'प्रभाव आकडेवारी', reportsFiled: 'नोंदवलेले अहवाल:', resolved: 'निकाली:', openCases: 'उघडी प्रकरणे:', community: 'समुदाय:', communityBadges: 'समुदाय बॅजेस:', editPhoto: 'फोटो संपादित करा', save: 'सेव्ह', saving: 'सेव्ह होत आहे...', chooseLanguage: 'तुमची भाषा निवडा आणि सेव्ह करा.', languageSaved: 'भाषा यशस्वीपणे सेव्ह झाली.', languageSaveError: 'आत्ता भाषा अपडेट करता आली नाही.', avatarUpdated: 'प्रोफाइल फोटो अपडेट झाला.', avatarDefault: 'तपशील आणि फोटो अपडेट करण्यासाठी Edit photo वर टॅप करा.', avatarError: 'सर्व्हरवरून प्रोफाइल लोड झाले नाही.', userFallback: 'वापरकर्ता', phoneNotAdded: 'फोन जोडलेला नाही', phoneNotAvailable: 'फोन उपलब्ध नाही', backAria: 'मागे जा', editPhotoAria: 'प्रोफाइल फोटो संपादित करा', languageSelectAria: 'ॲप भाषा निवडा', loading: 'लोड होत आहे...', noReportsFound: 'कोणतेही अहवाल आढळले नाहीत.', open: 'उघडा', resolvedTag: 'निकाली'
+            },
+            gu: {
+                pageTitle: 'યુઝર પ્રોફાઇલ', profile: 'પ્રોફાઇલ', myReports: 'મારા રિપોર્ટ્સ', nearbyNgos: 'નજીકના NGO', volunteerWithUs: 'અમારા સાથે વોલન્ટિયર બનો', appLanguage: 'એપ ભાષા', helpFaq: 'મદદ અને FAQ', emergencyCall: 'ઇમરજન્સી કૉલ', logout: 'લૉગ આઉટ', impactStats: 'અસર આંકડા', reportsFiled: 'ફાઇલ કરેલ રિપોર્ટ્સ:', resolved: 'ઉકેલાયેલ:', openCases: 'ખુલ્લા કેસ:', community: 'સમુદાય:', communityBadges: 'સમુદાય બેજ:', editPhoto: 'ફોટો સંપાદિત કરો', save: 'સેવ', saving: 'સેવ થઈ રહ્યું છે...', chooseLanguage: 'તમારી ભાષા પસંદ કરીને સેવ કરો.', languageSaved: 'ભાષા સફળતાપૂર્વક સેવ થઈ.', languageSaveError: 'હમણાં ભાષા અપડેટ થઈ શકી નથી.', avatarUpdated: 'પ્રોફાઇલ ફોટો અપડેટ થયો.', avatarDefault: 'વિગતો અને ફોટો અપડેટ કરવા Edit photo દબાવો.', avatarError: 'સર્વર પરથી પ્રોફાઇલ લોડ થઈ શકી નથી.', userFallback: 'યુઝર', phoneNotAdded: 'ફોન ઉમેરેલ નથી', phoneNotAvailable: 'ફોન ઉપલબ્ધ નથી', backAria: 'પાછા જાઓ', editPhotoAria: 'પ્રોફાઇલ ફોટો સંપાદિત કરો', languageSelectAria: 'એપ ભાષા પસંદ કરો', loading: 'લોડ થઈ રહ્યું છે...', noReportsFound: 'કોઈ રિપોર્ટ્સ મળ્યા નથી.', open: 'ખુલ્લું', resolvedTag: 'ઉકેલાયેલ'
+            }
+        };
+
+        const languageLabels = {
+            en: 'English',
+            hi: 'Hindi',
+            bn: 'Bengali',
+            ta: 'Tamil',
+            te: 'Telugu',
+            mr: 'Marathi',
+            gu: 'Gujarati'
+        };
+
+        let activeLanguageCode = 'en';
+
+        function languageName(code) {
+            return languageLabels[code] || languageLabels.en;
+        }
+
+        function t(key) {
+            const lang = translations[activeLanguageCode] || translations.en;
+            return lang[key] || translations.en[key] || '';
+        }
+
+        function renderAvatarHint() {
+            if (avatarHintState === 'updated') {
+                avatarHint.textContent = t('avatarUpdated');
+                avatarHint.className = 'text-xs text-green-600 mt-1';
+                return;
+            }
+            if (avatarHintState === 'error') {
+                avatarHint.textContent = t('avatarError');
+                avatarHint.className = 'text-xs text-red-500 mt-1';
+                return;
+            }
+            avatarHint.textContent = t('avatarDefault');
+            avatarHint.className = 'text-xs text-gray-400 mt-1';
+        }
+
+        function renderLanguageMessage() {
+            if (languageMessageState === 'chooser') {
+                appLanguageMessage.textContent = t('chooseLanguage');
+                appLanguageMessage.className = 'text-xs text-gray-400 mt-2';
+                return;
+            }
+            if (languageMessageState === 'saved') {
+                appLanguageMessage.textContent = t('languageSaved');
+                appLanguageMessage.className = 'text-xs text-green-600 mt-2';
+                return;
+            }
+            if (languageMessageState === 'error') {
+                appLanguageMessage.textContent = t('languageSaveError');
+                appLanguageMessage.className = 'text-xs text-red-500 mt-2';
+                return;
+            }
+            appLanguageMessage.textContent = '';
+            appLanguageMessage.className = 'text-xs text-gray-400 mt-2';
+        }
+
+        function applyTranslations() {
+            document.title = t('pageTitle');
+            profileTitle.textContent = t('profile');
+            myReportsLabel.textContent = t('myReports');
+            nearbyNgosLabel.textContent = t('nearbyNgos');
+            volunteerWithUsLabel.textContent = t('volunteerWithUs');
+            appLanguageLabel.textContent = t('appLanguage');
+            helpFaqLabel.textContent = t('helpFaq');
+            logoutLabel.textContent = t('logout');
+            impactStatsLabel.textContent = t('impactStats');
+            reportsFiledLabel.textContent = t('reportsFiled');
+            resolvedLabel.textContent = t('resolved');
+            openCasesLabel.textContent = t('openCases');
+            communityLabel.textContent = t('community');
+            communityBadgesLabel.textContent = t('communityBadges');
+            editAvatarButton.textContent = t('editPhoto');
+            saveLanguageBtn.textContent = saveLanguageBtn.disabled ? t('saving') : t('save');
+            backBtn.setAttribute('aria-label', t('backAria'));
+            avatarButton.setAttribute('aria-label', t('editPhotoAria'));
+            appLanguageSelect.setAttribute('aria-label', t('languageSelectAria'));
+            if (profileNamePlaceholderKey) {
+                profileName.textContent = t(profileNamePlaceholderKey);
+            }
+            if (profilePhonePlaceholderKey) {
+                profilePhone.textContent = t(profilePhonePlaceholderKey);
+            }
+            renderAvatarHint();
+            renderLanguageMessage();
+        }
+
+        function setLanguageUI(code) {
+            const selectedCode = languageLabels[code] ? code : 'en';
+            activeLanguageCode = selectedCode;
+            appLanguageSelect.value = selectedCode;
+            appLanguageCurrent.textContent = languageName(selectedCode);
+            document.documentElement.lang = selectedCode;
+            try {
+                window.localStorage.setItem('appLanguage', selectedCode);
+            } catch (error) {
+                // no-op
+            }
+            applyTranslations();
+        }
+
+        function setLanguageMessageState(state) {
+            languageMessageState = state;
+            renderLanguageMessage();
+        }
+
+        async function loadProfileDetails() {
+            try {
+                const response = await fetch('/api/profile');
+                if (response.status === 401) {
+                    window.location.href = '/login';
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error('Failed to load profile');
+                }
+
+                const data = await response.json();
+                const profile = data.profile || {};
+
+                setLanguageUI((profile.appLanguage || 'en').toLowerCase());
+
+                if (profile.name) {
+                    profileName.textContent = profile.name;
+                    profileNamePlaceholderKey = null;
+                } else {
+                    profileNamePlaceholderKey = 'userFallback';
+                    profileName.textContent = t('userFallback');
+                }
+
+                if (profile.phone) {
+                    profilePhone.textContent = profile.phone;
+                    profilePhonePlaceholderKey = null;
+                } else {
+                    profilePhonePlaceholderKey = 'phoneNotAdded';
+                    profilePhone.textContent = t('phoneNotAdded');
+                }
+
+                if (profile.avatarData) {
+                    avatarImage.src = profile.avatarData;
+                    avatarHintState = 'updated';
+                } else {
+                    avatarImage.src = defaultAvatarSrc;
+                    avatarHintState = 'default';
+                }
+                renderAvatarHint();
+            } catch (error) {
+                avatarImage.src = defaultAvatarSrc;
+                setLanguageUI('en');
+                profileNamePlaceholderKey = 'userFallback';
+                profileName.textContent = t('userFallback');
+                profilePhonePlaceholderKey = 'phoneNotAvailable';
+                profilePhone.textContent = t('phoneNotAvailable');
+                avatarHintState = 'error';
+                renderAvatarHint();
+            }
+        }
+
+        logoutBtn.addEventListener('click', function () {
+            window.location.href = '/logout';
+        });
+
+        appLanguageToggle.addEventListener('click', function () {
+            const isOpen = appLanguagePanel.classList.toggle('is-open');
+            appLanguageToggle.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                setLanguageMessageState('chooser');
+            } else {
+                setLanguageMessageState('none');
+            }
+        });
+
+        async function loadMyReports() {
+            try {
+                myReportsList.innerHTML = '<p class="text-center text-sm text-gray-400 py-4">' + t('loading') + '</p>';
+                const response = await fetch('/api/reports/sections');
+                if (!response.ok) throw new Error('Failed to load');
+                const data = await response.json();
+                const allReports = [...(data.current || []), ...(data.past || [])].sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+
+                if (allReports.length === 0) {
+                    myReportsList.innerHTML = '<p class="text-center text-sm text-gray-400 py-4">' + t('noReportsFound') + '</p>';
+                    return;
+                }
+
+                myReportsList.innerHTML = allReports.map(r => {
+                    const isResolved = r.status === 'resolved';
+                    const statusColor = isResolved ? 'text-green-700 bg-green-50 border-green-200' : 'text-blue-700 bg-blue-50 border-blue-200';
+                    const statusText = isResolved ? t('resolvedTag') : t('open');
+                    const date = new Date(r.submittedAt).toLocaleDateString();
+                    return `
+                        <div class="border border-slate-100 rounded-xl p-3 flex gap-3 shadow-sm bg-white items-center">
+                            <img src="${r.photoData || 'assets/profile.png'}" class="w-14 h-14 rounded-lg object-cover bg-slate-50 shrink-0 border border-slate-100">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-start mb-1">
+                                    <h4 class="font-bold text-gray-800 text-sm truncate pr-2">${r.condition || 'Injured'}</h4>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${statusColor} shrink-0">${statusText}</span>
+                                </div>
+                                <p class="text-xs text-gray-500 truncate"><i class="fas fa-location-dot mr-1 text-slate-400"></i>${r.address || 'Unknown location'}</p>
+                                <p class="text-[10px] text-gray-400 mt-1">${date}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                myReportsList.innerHTML = '<p class="text-center text-sm text-red-400 py-4">' + t('languageSaveError') + '</p>';
+            }
+        }
+
+        myReportsToggle.addEventListener('click', function () {
+            const isOpen = myReportsPanel.classList.toggle('is-open');
+            myReportsToggle.setAttribute('aria-expanded', String(isOpen));
+            myReportsIcon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (isOpen && !myReportsLoaded) {
+                loadMyReports();
+                myReportsLoaded = true;
+            }
+        });
+
+        helpFaqToggle.addEventListener('click', function () {
+            const isOpen = helpFaqPanel.classList.toggle('is-open');
+            helpFaqToggle.setAttribute('aria-expanded', String(isOpen));
+            helpFaqIcon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+
+        function getBotResponse(msg) {
+            const lowerMsg = msg.toLowerCase();
+            
+            if (lowerMsg.includes('report') || lowerMsg.includes('injured') || lowerMsg.includes('help')) {
+                return "You can report an injured animal using the 'Report Injured Animal' button on the Home page. It will automatically detect your location and allow you to upload a photo so volunteers can find the animal!";
+            }
+            if (lowerMsg.includes('volunteer') && (lowerMsg.includes('how') || lowerMsg.includes('become') || lowerMsg.includes('join'))) {
+                return "You can become a volunteer by clicking 'Volunteer with Us' in your profile. Volunteers have access to a special dashboard where they can track open cases, navigate to the animal's location, and mark cases as resolved.";
+            }
+            if (lowerMsg.includes('volunteer') || lowerMsg.includes('dashboard')) {
+                return "Volunteers use the Volunteer Dashboard to find open rescue cases, view the photo and location of the injured animal, get routing directions, and mark the case as resolved once the animal is safe.";
+            }
+            if (lowerMsg.includes('track') || lowerMsg.includes('status') || lowerMsg.includes('my reports')) {
+                return "You can track your submitted reports in the 'My Reports' section of your profile or via the 'Track Reports' button on the Home page. It shows whether a case is Open or Resolved.";
+            }
+            if (lowerMsg.includes('ngo') || lowerMsg.includes('nearby') || lowerMsg.includes('contact')) {
+                return "Our 'Nearby NGOs' feature is currently under construction. Soon, you'll be able to find and contact local animal rescue organizations directly!";
+            }
+            if (lowerMsg.includes('language') || lowerMsg.includes('hindi') || lowerMsg.includes('change')) {
+                return "You can change the app's language in your Profile under 'App Language'. We support English, Hindi, Bengali, Tamil, Telugu, Marathi, and Gujarati.";
+            }
+            if (lowerMsg.includes('stats') || lowerMsg.includes('impact') || lowerMsg.includes('chart')) {
+                return "The Impact Stats on your profile and the Reports chart show our community's success in rescuing animals, including total reports filed, resolved cases, and survival rates.";
+            }
+            if (lowerMsg.includes('who') || lowerMsg.includes('what is this') || lowerMsg.includes('about')) {
+                return "Smart Animal Rescue is a platform connecting citizens with volunteers to rescue injured, sick, or lost animals. Citizens report the location, and volunteers navigate there to help!";
+            }
+            
+            return "I'm still learning! You can ask me about reporting an injured animal, tracking reports, volunteering, changing languages, or our impact stats.";
+        }
+
+        function appendMessage(sender, text) {
+            const wrapper = document.createElement('div');
+            wrapper.className = sender === 'user' ? 'flex gap-2 justify-end' : 'flex gap-2';
+
+            const avatar = sender === 'bot' 
+                ? '<div class="w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0"><i class="fas fa-robot text-xs"></i></div>'
+                : '';
+
+            const bubbleClass = sender === 'user'
+                ? 'bg-blue-600 text-white p-2.5 rounded-xl rounded-tr-none shadow-sm leading-relaxed max-w-[85%]'
+                : 'bg-white p-2.5 rounded-xl rounded-tl-none shadow-sm text-gray-700 border border-slate-100 leading-relaxed max-w-[85%]';
+
+            wrapper.innerHTML = `
+                ${avatar}
+                <div class="${bubbleClass}">${text}</div>
+            `;
+            
+            chatWindow.appendChild(wrapper);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function handleChatSubmit() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            appendMessage('user', text);
+            chatInput.value = '';
+
+            setTimeout(() => {
+                const response = getBotResponse(text);
+                appendMessage('bot', response);
+            }, 600);
+        }
+
+        if (chatSendBtn) {
+            chatSendBtn.addEventListener('click', handleChatSubmit);
+            chatInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') handleChatSubmit();
+            });
+        }
+
+        saveLanguageBtn.addEventListener('click', async function () {
+            const selectedLanguage = (appLanguageSelect.value || 'en').toLowerCase();
+
+            try {
+                saveLanguageBtn.disabled = true;
+                applyTranslations();
+
+                const updateResponse = await fetch('/api/profile/language', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ appLanguage: selectedLanguage })
+                });
+
+                if (updateResponse.status === 401) {
+                    window.location.href = '/login';
+                    return;
+                }
+
+                if (!updateResponse.ok) {
+                    throw new Error('Unable to save language');
+                }
+
+                setLanguageUI(selectedLanguage);
+                setLanguageMessageState('saved');
+            } catch (error) {
+                appLanguageSelect.value = activeLanguageCode;
+                setLanguageMessageState('error');
+            } finally {
+                saveLanguageBtn.disabled = false;
+                applyTranslations();
+            }
+        });
+
+        async function loadProfileStats() {
+            try {
+                const response = await fetch('/api/profile/stats');
+                if (response.status === 401) {
+                    window.location.href = '/login';
+                    return;
+                }
+
+                if (!response.ok) {
+                    throw new Error('Failed to load profile stats');
+                }
+
+                const data = await response.json();
+                const summary = data.stats || {};
+
+                document.getElementById('reportsFiledValue').textContent = String(summary.totalReports || 0);
+                document.getElementById('resolvedValue').textContent = String(summary.resolvedReports || 0);
+                document.getElementById('openCasesValue').textContent = String(summary.openReports || 0);
+                document.getElementById('communityValue').textContent = String(summary.community || 0);
+                document.getElementById('badgesValue').textContent = String(summary.badges || 0);
+            } catch (error) {
+                document.getElementById('reportsFiledValue').textContent = '0';
+                document.getElementById('resolvedValue').textContent = '0';
+                document.getElementById('openCasesValue').textContent = '0';
+                document.getElementById('communityValue').textContent = '0';
+                document.getElementById('badgesValue').textContent = '0';
+            }
+        }
+
+        loadProfileDetails();
+        loadProfileStats();
+
+    </script>
+</body>
+</html>

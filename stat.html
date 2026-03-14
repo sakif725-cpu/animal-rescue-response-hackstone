@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rescue Stats - Smart Animal Rescue</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-blue: #1d4ed8;
+            --bg-gray: #f8fafc;
+            --card-white: #ffffff;
+            --shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .stats-container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+        }
+
+        h2 { color: #1e293b; margin-bottom: 10px; font-size: 28px; }
+        p.subtitle { color: #64748b; margin-bottom: 40px; }
+
+        .chart-wrapper {
+            position: relative;
+            height: 450px;
+            width: 100%;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 24px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .back-btn:hover { transform: translateX(-4px); color: var(--primary-blue); }
+    </style>
+</head>
+<body>
+
+<div class="stats-container">
+    <a href="#" onclick="history.back()" class="back-btn" aria-label="Go back">←</a>
+    <h2>Impact Dashboard</h2>
+    <p class="subtitle">Tracking our progress in saving lives across the year.</p>
+
+    <div class="chart-wrapper">
+        <canvas id="rescueChart"></canvas>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('rescueChart').getContext('2d');
+    
+    const rescueChart = new Chart(ctx, {
+        type: 'bar', // Mixed chart: Bar for counts, Lines for rates
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [
+                {
+                    label: 'Injured Animals',
+                    data: [85, 92, 110, 105, 120, 145, 160, 155, 130, 115, 95, 88],
+                    backgroundColor: 'rgba(29, 78, 216, 0.15)',
+                    borderColor: '#1d4ed8',
+                    borderWidth: 1,
+                    borderRadius: 8,
+                    yAxisID: 'y',
+                    order: 3
+                },
+                {
+                    label: 'Survival Rate (%)',
+                    data: [82, 80, 78, 81, 85, 88, 90, 89, 86, 84, 83, 85],
+                    type: 'line',
+                    borderColor: '#10b981', // Emerald green
+                    backgroundColor: '#10b981',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    yAxisID: 'y1',
+                    order: 1
+                },
+                {
+                    label: 'Death Rate (%)',
+                    data: [18, 20, 22, 19, 15, 12, 10, 11, 14, 16, 17, 15],
+                    type: 'line',
+                    borderColor: '#ef4444', // Red
+                    backgroundColor: '#ef4444',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    yAxisID: 'y1',
+                    order: 2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    type: 'linear',
+                    position: 'left',
+                    title: { display: true, text: 'Total Animal Count' },
+                    grid: { display: false }
+                },
+                y1: {
+                    beginAtZero: true,
+                    max: 100,
+                    type: 'linear',
+                    position: 'right',
+                    title: { display: true, text: 'Percentage (%)' },
+                    grid: { color: '#e2e8f0' }
+                }
+            },
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: { usePointStyle: true, padding: 20 }
+                },
+                tooltip: {
+                    backgroundColor: '#1e293b',
+                    padding: 12,
+                    titleFont: { size: 14 },
+                    cornerRadius: 8
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

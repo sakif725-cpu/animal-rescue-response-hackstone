@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Animal Rescue</title>
+    <style>
+        :root {
+            --primary-blue: #1d4ed8;
+            --text-dark: #1e293b;
+            --bg-gray: #f8fafc;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-gray);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .logo-box {
+            background-color: #1a4594;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        h2 { margin: 0 0 5px; font-size: 22px; }
+        p.subtitle { color: #64748b; font-size: 14px; margin-bottom: 25px; }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #475569;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+            transition: border 0.2s;
+        }
+
+        input:focus { border-color: var(--primary-blue); }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .footer a { color: var(--primary-blue); text-decoration: none; font-weight: 600; }
+
+    </style>
+</head>
+<body>
+
+<div class="register-container">
+    <div class="card">
+        <div class="logo-box">🐾</div>
+        <h2>Create Account</h2>
+        <p class="subtitle">Join the Smart Animal Rescue team</p>
+
+        <form action="/register" method="POST">
+            <input type="hidden" id="role" name="role" value="User">
+            <div class="form-group" id="nameGroup">
+                <input type="text" name="name" placeholder="Full Name">
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="emailInput" name="email" placeholder="Email Address" required>
+            </div>
+
+            <div class="form-group" id="phoneGroup">
+                <input type="tel" name="phone" placeholder="Phone Number">
+            </div>
+
+            <div class="form-group" id="dobGroup">
+                <label>Date of Birth</label>
+                <input type="date" name="dob">
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <div class="form-group">
+                <input type="password" placeholder="Confirm Password" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Register</button>
+        </form>
+
+        <div class="footer">
+            Already have an account? <a href="login.html">Log In</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
